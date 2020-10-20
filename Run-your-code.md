@@ -46,7 +46,7 @@ poetry run python manage.py [yourtaskname] --input=inputfile.png --output=output
 Data will be saved in the format which you specified with the extension. If you use `output.json`, data will be stored in JSON format. You can also use `.yaml` to store in YAML format.
 
 | data type |  supported file types |
-|:———————-|:————————————————|
+|———————-|————————————————|
 | dictionary|.json, .yaml                    |
 | array         |.json, .yaml,.csv            |
 | image       |.png, .jpeg, .gif            |
