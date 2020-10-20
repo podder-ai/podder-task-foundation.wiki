@@ -14,13 +14,13 @@ And also, it uses [Poetry ](https://python-poetry.org/) for package management. 
 pip install poetry
 ```
 
-Next step is installing [Podder Task Cli](https://github.com/podder-ai/podder-task-cli) . This is a tool to create new project on your local machine.
+Next step is installing [Podder Task Cli](https://github.com/podder-ai/podder-task-cli) . This is a tool to create a new project on your local machine.
 
 ```
 pip install git+ssh://git@github.com/podder-ai/podder-task-cli.git
 ```
 
-To check whether you could install Podder Task CLI  or not, you can run `podder` command.
+To check whether you could install Podder Task CLI  or not, you can run the `podder` command.
 
 ```
 podder --version
@@ -30,13 +30,13 @@ Once you have the version number in place, you're ready to create a new project.
 
 ## Create your new process
 
-You can create  new project with the following command.
+You can create a new project with the following command.
 
 ```
 podder new [name]
 ```
 
-This command generate the following files and directories on the current directory.
+This command generates the following files and directories on the current directory.
 
 ```
 [name]
@@ -66,7 +66,62 @@ This command generate the following files and directories on the current directo
            └── test_process.py
 ```
 
-`[name]`  will be replaced with the name you set on `podder new [name]` command
+`[name]`  will be replaced with the name you set on the `podder new [name]` command
 
 ## Directory Structure
+###  `processes/[name]`
+
+This is the place to put your code. The entry point is always `process.py`. You need to inherit  `podder_task_foundation.Process` and override the following 2 methods.
+
+```python
+def initialize(self, context: Context) -> None:
+    # Initializing
+    # System call this method only once when the initialization process
+
+def execute(self, input_payload: Payload, output_payload: Payload, context: Context):
+    # Actual process execution code
+```
+
+### `config/[name]`
+
+This is the place to put configuration data for your code.
+
+You can put JSON / YAML / TOML files which include any of configuration information such as parameters for the process, name of model/data files.
+
+For instance, you can put `model.json`  include the following JSON data.
+
+```json
+{
+    "name": "yourmodel.pth",
+	  "parameters": {
+        "paramA": 123,
+		  "paramB": "test",
+    }
+}
+```
+
+Then you can access with `context` object which is passed as a parameter to `initialize` and `execute` methods.
+
+```python
+# You can get "yourmodel.pth"
+model_name = context.config.get(“model.name”)
+# You can get dict ( ["paramA":123, "paramB":"test"] )
+parameters = context.config.get(“model.parameters”)
+# You can get 123
+parameters = context.config.get(“model.parameters.paramA”)
+```
+
+### `data/[name]`
+
+This is the place to put all your data files ( model files, text data… ) which you want to use inside your module.
+
+For instance, you use PyTorch and need to load `yourmodel.pth` to execute the module, you can write it as follows.
+
+```python
+self._model = TheModelClass()
+model_path = context.file.get_data_file(context.config.get("model.name"))
+self._model.load_state_dict(torch.load(model_path))
+```
+
+Don’t forget to load your model on the `initialize` method, ( and load to instance property such as `self._model`.  Do not load model on the `execute` method to load model only once at the initialization process.
 
