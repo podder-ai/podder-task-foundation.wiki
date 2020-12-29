@@ -18,7 +18,7 @@ poetry add opencv-python
 
 ```bash
 poetry run yapf -i -r processes
-poetry run isort -rc processes
+poetry run isort processes
 ```
 
 ### Use Config to make everything configurable
