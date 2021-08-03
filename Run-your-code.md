@@ -48,8 +48,9 @@ Data will be saved in the format which you specified with the extension. If you 
 | data type  |  supported file types |
 | :--  | :-- |
 | dictionary | .json, .yaml                    |
-| array      | .json, .yaml,.csv            |
-| image      | .png, .jpeg, .gif            |
+| array      | .json, .yaml            |
+| csv      | .csv            |
+| pdf      | .pdf            |
 
 You don’t have to return any values as a method return value.
 
@@ -57,7 +58,7 @@ You don’t have to return any values as a method return value.
 
 ```python
 output_payload.add_array(your_result)
-output_payload.add_image(your_result)
+output_payload.add_dictionary(your_result)
 ```
 
 If you want to return other formats,  you can once store it to a temporary file and add it to `output_payload`  with the `add_file` method.
@@ -71,7 +72,7 @@ output_payload.add_file(file_path)
 ```
 
 ## How to pass your result to output  ( multiple files )
-If you want to return multiple files,  you can pass directory name with `—output`  and also, add data with their name.
+If you want to return multiple files,  you can pass the directory name with `—output`  and also, add data with their name.
 
 ```python
 output_payload.add_array(your_result, name="result.json")
@@ -80,24 +81,24 @@ output_payload.add_image(your_result, name="result.png")
 
 ## How to pass 	named input from CLI interface
 
-If you want to pass named input to process from CLI, you can just use `name=path` on `input`  parameter.
+If you want to pass named input to process from CLI, you can just use `name=path` on the `input`  parameter.
 
 ```bash
-poetry run python manage.py [yourtaskname] --input image=inputfile_1.png names=inputfile_2.json --output outputfile.json
+poetry run python manage.py [yourtaskname] --input target=inputfile_1.pdf names=inputfile_2.json --output outputfile.json
 ```
 
-So you can get `inputfile_1.png` as `image` and `inputfile_2.json` as `names`.
+So you can get `inputfile_1.png` as `target` and `inputfile_2.json` as `names`.
 
 ```python
-image = input_payload.get_image(name="image")
+pdf = input_payload.get_pdf(name="target")
 json = input_payload.get_data(name="names")
 ```
 
 ## How to save multiple output data to files in CLI interface 
 
-You can mapping output name with output file by using `name=path`  on `—output` parameter.
+You can mapping the output name with the output file by using `name=path`  on `—output` parameter.
 
 ```bash
-poetry run python manage.py [yourtaskname] --input image:inputfile.png --output image=output.png data=output.json
+poetry run python manage.py [yourtaskname] --input image:inputfile.png --output pdf=output.pdf data=output.json
 ```
 
