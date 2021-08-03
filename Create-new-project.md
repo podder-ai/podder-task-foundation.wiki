@@ -86,4 +86,6 @@ This command generates the following files and directories on the current direct
            └── test_process.py
 ```
 
-`[name]`  will be replaced with the name you set on the `podder new [name]` command
+`[name]`  will be replaced with the name you set on the `podder new [name]` command.
+
+You should never change the directory structure. All our systems assume that your model code has this directory structure.
