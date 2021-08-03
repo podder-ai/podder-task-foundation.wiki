@@ -1,6 +1,10 @@
+## Summary
+
+Poddet task foundation provides a CLI tool named "[Podder Task Cli](https://github.com/podder-ai/podder-task-cli)".  This is a tool to create a new project on your local machine. You can create a new project template with this CLI.
+
 ## Preparation
 
-Podder task foundation requires python 3.6+ and virtualenv. So you need to install virtualenv in advance.
+Podder task foundation requires python 3.6.2 + and pyenv/virtualenv. So you need to install virtualenv and pyenv in advance.
 
 You can install virtual env with pip command.
 
@@ -8,13 +12,29 @@ You can install virtual env with pip command.
 pip install virtualenv
 ```
 
-And also, it uses [Poetry ](https://python-poetry.org/) for package management. So you should also install poetry too.
+Then you need to install pyenv. See the official repository to install: [https://github.com/pyenv/pyenv](https://github.com/pyenv/pyenv). Basically you may need to git clone pyenv repository and add path ( installment process depends on the environment you are using ).
+
+```
+git clone git://github.com/yyuu/pyenv.git ~/.pyenv
+echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.profile
+echo 'export PATH="$PYENV_ROOT/bin:$PATH"' >> ~/.profile
+echo 'eval "$(pyenv init --path)"' >> ~/.profile
+```
+
+Then, you may set your required python version to local.
+
+```
+pyenv install 3.9.6
+pyenv local 3.9.6
+```
+
+And also, it uses [Poetry ](https://python-poetry.org/) for package management. So you also need to install poetry too.
 
 ```
 pip install poetry
 ```
 
-Next step is installing [Podder Task Cli](https://github.com/podder-ai/podder-task-cli) . This is a tool to create a new project on your local machine.
+Next step is installing [Podder Task Cli](https://github.com/podder-ai/podder-task-cli).
 
 ```
 pip install git+ssh://git@github.com/podder-ai/podder-task-cli.git
