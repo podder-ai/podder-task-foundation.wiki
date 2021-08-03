@@ -47,9 +47,9 @@ Data will be saved in the format which you specified with the extension. If you 
 
 | data type |  supported file types |
 |:———————-|:————————————————|
-| dictionary|.json, .yaml                    |
-| array         |.json, .yaml,.csv            |
-| image       |.png, .jpeg, .gif            |
+| dictionary| .json, .yaml                    |
+| array         | .json, .yaml,.csv            |
+| image       | .png, .jpeg, .gif            |
 
 You don’t have to return any values as a method return value.
 
