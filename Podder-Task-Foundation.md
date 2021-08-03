@@ -1,5 +1,3 @@
-# Podder Task Foundation (JP)
-
 The Podder Task Foundation is a framework designed to ease the development and maintenance of code for running machine learning prediction models. The Podder Task Foundation takes care of the common process other than the prediction model itself in the prediction model code. And it reduces the development load and allowing developers to focus on building prediction models.
 
 Python has web application frameworks that make web development easier, such as Django and Flask, but Podder Task Foundation can be thought of as a Flask for machine learning prediction models. Podder Task Foundation can be thought of as a Flask for machine learning inference models.
