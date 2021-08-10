@@ -12,7 +12,7 @@ Podder Task Foundation has the following features
 - Simplify the use of temporary files
 - Generate Web APIs automatically
 
-In addition, Podder Task Foundation increases the reusability of your model code and productivity can be further enhanced.
+In addition, Podder Task Foundation increases the reusability of your model code, and productivity can be further enhanced.
 
 
 - [Create new project](https://github.com/podder-ai/podder-task-foundation/wiki/Create-new-project)
@@ -21,3 +21,7 @@ In addition, Podder Task Foundation increases the reusability of your model code
 - [Logging](https://github.com/podder-ai/podder-task-foundation/wiki/Logging)
 - [Import process from the other repositories](https://github.com/podder-ai/podder-task-foundation/wiki/Import--process-from-the-other-repositories)
 - [Eject Podder Task Foundation](https://github.com/podder-ai/podder-task-foundation/wiki/Eject-Podder-Task-Foundation)
+- [Plugin System](https://github.com/podder-ai/podder-task-foundation/wiki/Plugin-System)
+
+
+Podder Task Foundation is maintained by [Nexus FrontierTech](https://nexusfrontier.tech/)
