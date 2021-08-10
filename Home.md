@@ -18,6 +18,7 @@ In addition, Podder Task Foundation increases the reusability of your model code
 - [Create new project](https://github.com/podder-ai/podder-task-foundation/wiki/Create-new-project)
 - [Directory structure](https://github.com/podder-ai/podder-task-foundation/wiki/Directory-Structure)
 - [Run your code](https://github.com/podder-ai/podder-task-foundation/wiki/Run-your-code)
+- [Load model files](https://github.com/podder-ai/podder-task-foundation/wiki/Load-model-files)
 - [Logging](https://github.com/podder-ai/podder-task-foundation/wiki/Logging)
 - [Import process from the other repositories](https://github.com/podder-ai/podder-task-foundation/wiki/Import--process-from-the-other-repositories)
 - [Eject Podder Task Foundation](https://github.com/podder-ai/podder-task-foundation/wiki/Eject-Podder-Task-Foundation)
