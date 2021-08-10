@@ -14,16 +14,14 @@ You can get input data from `input_payload` ( `Payload` object ) .
 If it is an image file ( png, jpeg, gif, and tiff ), you can use the `get_image` method to get a Pillow object.
 
 ```python
-def execute(self, input_payload: Payload, output_payload: Payload,
-            context: Context):
+def execute(self, input_payload: Payload, output_payload: Payload, context: Context):
     image = input_payload.get_image()
 ```
 
 If it is a PDF file, you can use the `get` method to get a payload object and access the file path ( `pathlib.Path` object)  as `data` property.
 
 ```python
-def execute(self, input_payload: Payload, output_payload: Payload,
-            context: Context):
+def execute(self, input_payload: Payload, output_payload: Payload, context: Context):
     pdf_object = input_payload.get(object_type="pdf")
 	  pdf_path = pdf_object.data
 ```
