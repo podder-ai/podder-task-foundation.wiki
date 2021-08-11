@@ -24,6 +24,7 @@ In addition, Podder Task Foundation increases the reusability of your model code
 - [Import process from the other repositories](https://github.com/podder-ai/podder-task-foundation/wiki/Import--process-from-the-other-repositories)
 - [Eject Podder Task Foundation](https://github.com/podder-ai/podder-task-foundation/wiki/Eject-Podder-Task-Foundation)
 - [Plugin System](https://github.com/podder-ai/podder-task-foundation/wiki/Plugin-System)
+- [Build HTTP API](https://github.com/podder-ai/podder-task-foundation/wiki/Build-HTTP-Server-and-use-process-as-a-API)
 
 
 Podder Task Foundation is maintained by [Nexus FrontierTech](https://nexusfrontier.tech/)
