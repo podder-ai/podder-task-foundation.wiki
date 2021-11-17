@@ -21,6 +21,20 @@ Use the Info log level to output information that is meaningful in the productio
 
 In a production environment, the logger usually only outputs logs at the info level and above, and ignores debug level logs. Therefore, it is not necessary to delete the debug logs after development is complete.
 
+## How to add a custom logging handler
+
+You can add you custom logging handler to logger
+
+For example, we can add the Google Cloud logging handler to the logger instance like bellow example code
+```
+from google.cloud.logging.handlers import CloudLoggingHandler
+
+client = google.cloud.logging.Client()
+cloud_logging_handler = CloudLoggingHandler(client)
+context.logger.addHandler(cloud_logging_handler)
+
+```
+For more information about Google Cloud Logging please check [here](https://googleapis.dev/python/logging/latest/stdlib-usage.html)
 
 ## You still want to use a print statement?  Ok, you can use it.
 The Podder task foundation automatically redirects standard output and standard errors to the logger. Therefore, even if you use `print` statements for output, it will still appear on the screen via the logger system.
